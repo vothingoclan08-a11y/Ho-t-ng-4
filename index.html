@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trạm 4: Đại Hội Cổ Đông</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Thêm thư viện pháo giấy Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+        body { font-family: 'Nunito', sans-serif; background-color: #f0f4f8; }
+        
+        /* Animation cho Nút Kiểm tra */
+        @keyframes pulse-navy {
+            0% { box-shadow: 0 0 0 0 rgba(30, 58, 138, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(30, 58, 138, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(30, 58, 138, 0); }
+        }
+        .btn-check:hover { animation: pulse-navy 1.5s infinite; }
+        
+        /* Trạng thái khóa */
+        .locked { pointer-events: none; opacity: 0.7; filter: grayscale(20%); }
+
+        /* Animation */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal-insight { animation: slideUpFade 0.8s ease-out forwards; display: block !important; }
+
+        /* Custom scrollbar */
+        .table-container::-webkit-scrollbar { height: 8px; width: 8px; }
+        .table-container::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+        .table-container::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        .table-container::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen pb-12">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-[1800px] w-full mx-auto px-4 md:px-8 py-3 flex items-center gap-4 justify-center">
+            <div class="bg-blue-900 text-yellow-400 w-10 h-10 rounded-lg flex items-center justify-center text-xl shadow-md border border-yellow-400">
+                <i class="fa-solid fa-crown"></i>
+            </div>
+            <div>
+                <h1 class="text-2xl font-black text-blue-900 tracking-tight">TRẠM 4: ĐẠI HỘI CỔ ĐÔNG</h1>
+                <p class="text-sm text-slate-500 font-bold">Dự án thiết kế: Hộp Bắp Rang Size XXL</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-[1800px] w-full mx-auto px-4 md:px-8 mt-6">
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-blue-200">
+            
+            <!-- Banner -->
+            <div class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 p-8 text-center text-white relative overflow-hidden border-b-4 border-yellow-400">
+                <i class="fa-solid fa-briefcase absolute top-6 right-10 text-7xl opacity-10"></i>
+                <i class="fa-solid fa-gem absolute bottom-4 left-10 text-6xl opacity-10 text-yellow-200"></i>
+                <h2 class="text-3xl md:text-4xl font-black mb-3 text-yellow-400 tracking-wide drop-shadow-md">TÌM KIẾM NHÀ THẦU XUẤT SẮC NHẤT</h2>
+                <div class="max-w-4xl mx-auto bg-white/10 p-5 rounded-2xl border border-white/20 backdrop-blur-sm">
+                    <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                        <i class="fa-solid fa-comment-dots text-yellow-400 mr-2"></i> 
+                        <strong>Thông điệp từ Giám đốc:</strong><br>
+                        <span class="italic text-blue-100">"Tôi cần các nhóm thiết kế một chiếc hộp chứa được chính xác <strong class="text-yellow-400 text-3xl mx-1">900</strong> cm³ bắp rang. Các Kỹ sư hãy động não, tìm ra một thiết kế <strong class="text-red-400 underline decoration-wavy">TỐT NHẤT VÀ CÓ LỢI NHẤT</strong> cho công ty để giành hợp đồng!"</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <!-- Hướng dẫn Quy trình -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <div class="bg-sky-50 border-2 border-sky-200 border-t-8 border-t-sky-500 rounded-xl p-5 text-center shadow-sm">
+                        <div class="text-4xl mb-3">📐</div>
+                        <h4 class="font-black text-sky-800 text-lg mb-2">BƯỚC 1: LÊN BẢN VẼ</h4>
+                        <p class="text-slate-600 text-sm font-medium">Tìm càng nhiều bộ 3 số (Dài, Rộng, Cao) nhân lại <strong class="text-sky-700">đúng bằng 900</strong> càng tốt.</p>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-200 border-t-8 border-t-amber-500 rounded-xl p-5 text-center shadow-sm">
+                        <div class="text-4xl mb-3">💡</div>
+                        <h4 class="font-black text-amber-800 text-lg mb-2">BƯỚC 2: CHỌN CHIẾN LƯỢC</h4>
+                        <p class="text-slate-600 text-sm font-medium">Bàn bạc và bí mật chọn ra 1 bản thiết kế mà nhóm cho là <strong class="text-amber-700">hoàn hảo nhất</strong>.</p>
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-emerald-200 border-t-8 border-t-emerald-500 rounded-xl p-5 text-center shadow-sm">
+                        <div class="text-4xl mb-3">🏆</div>
+                        <h4 class="font-black text-emerald-800 text-lg mb-2">BƯỚC 3: ĐẤU THẦU</h4>
+                        <p class="text-slate-600 text-sm font-medium">Nộp hồ sơ cho Giám đốc. Sẵn sàng giải thích <strong class="text-emerald-700">vì sao nhóm em lại chọn thiết kế đó</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- BƯỚC 1 & 2: Bảng nháp R&D (ĐÃ ẨN CỘT V VÀ S) -->
+                <div class="bg-slate-50 border-2 border-slate-300 rounded-2xl p-6 shadow-md mb-10">
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-6 border-b-2 border-slate-200 pb-4">
+                        <h3 class="text-2xl font-black text-blue-900 flex items-center gap-3">
+                            <i class="fa-solid fa-flask text-indigo-600"></i> PHÒNG LAB NGHIÊN CỨU (BẢNG NHÁP)
+                        </h3>
+                        <span class="bg-indigo-100 text-indigo-800 px-4 py-1 rounded-full font-bold text-sm mt-3 sm:mt-0 border border-indigo-200">
+                            <i class="fa-solid fa-medal"></i> Nhóm tìm được bao nhiêu phương án?
+                        </span>
+                    </div>
+                    
+                    <div class="table-container overflow-auto max-h-[380px] pb-4 flex justify-center relative rounded-xl border border-slate-200 shadow-sm bg-white max-w-4xl mx-auto">
+                        <table class="text-center border-collapse w-full">
+                            <thead class="sticky top-0 z-10 bg-blue-900 shadow-md">
+                                <tr class="text-white text-sm uppercase tracking-wider font-black">
+                                    <th class="p-4 w-24">Phương án</th>
+                                    <th class="p-4 border-l border-blue-800 w-1/3">Chiều Dài (cm)</th>
+                                    <th class="p-4 border-l border-blue-800 w-1/3">Chiều Rộng (cm)</th>
+                                    <th class="p-4 border-l border-blue-800 w-1/3">Chiều Cao (cm)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-lg font-bold text-slate-700" id="rnd-table">
+                                <!-- Tạo 10 hàng để học sinh thử nghiệm -->
+                                <script>
+                                    for(let i=1; i<=10; i++) {
+                                        document.write(`
+                                        <tr class="hover:bg-slate-50 transition">
+                                            <td class="p-3 text-slate-400">#${i}</td>
+                                            <td class="p-3 border-l border-slate-100"><input type="number" class="val-d w-24 p-2 border-2 border-slate-300 rounded focus:border-blue-500 outline-none text-center"></td>
+                                            <td class="p-3 border-l border-slate-100"><input type="number" class="val-r w-24 p-2 border-2 border-slate-300 rounded focus:border-blue-500 outline-none text-center"></td>
+                                            <td class="p-3 border-l border-slate-100"><input type="number" class="val-c w-24 p-2 border-2 border-slate-300 rounded focus:border-blue-500 outline-none text-center"></td>
+                                        </tr>
+                                        `);
+                                    }
+                                </script>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="text-center mt-6">
+                        <button onclick="checkLab()" class="btn-check bg-blue-900 hover:bg-blue-800 text-white font-bold py-3 px-10 rounded-full shadow-lg transition-colors duration-300 text-lg border-2 border-yellow-400">
+                            <i class="fa-solid fa-microscope mr-2"></i> Trình Máy Tính Kiểm Duyệt Nháp
+                        </button>
+                        <div id="feedback-lab" class="mt-4 font-bold text-lg hidden p-4 rounded-xl border max-w-4xl mx-auto"></div>
+                    </div>
+                </div>
+
+                <!-- BƯỚC 3: Hồ sơ dự thầu -->
+                <div id="section-submit" class="bg-amber-50 border-4 border-amber-400 rounded-3xl p-6 md:p-10 shadow-2xl relative opacity-50 pointer-events-none transition-all">
+                    <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-amber-500 text-white px-8 py-2 rounded-full font-black text-xl shadow-lg border-2 border-white whitespace-nowrap">
+                        <i class="fa-solid fa-file-signature"></i> BƯỚC 3: NỘP HỒ SƠ DỰ THẦU
+                    </div>
+                    
+                    <p class="text-center text-lg text-slate-700 font-medium mb-8 mt-4">
+                        Từ bảng nháp, hãy chọn ra <strong>MỘT thiết kế mà nhóm tâm đắc nhất</strong> để đại diện mang đi đấu thầu!
+                    </p>
+
+                    <div class="max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-2xl border-2 border-amber-200 shadow-inner mb-8">
+                        <!-- Kích thước -->
+                        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                            <label class="font-black text-xl text-slate-700 w-full md:w-1/3">KÍCH THƯỚC CHỌN:</label>
+                            <div class="flex items-center gap-3 w-full md:w-2/3 justify-end text-lg font-bold">
+                                <input type="number" id="final-d" class="w-20 p-2 border-b-4 border-amber-300 focus:border-amber-600 outline-none text-center bg-amber-50" placeholder="Dài">
+                                <span class="text-slate-400">×</span>
+                                <input type="number" id="final-r" class="w-20 p-2 border-b-4 border-amber-300 focus:border-amber-600 outline-none text-center bg-amber-50" placeholder="Rộng">
+                                <span class="text-slate-400">×</span>
+                                <input type="number" id="final-c" class="w-20 p-2 border-b-4 border-amber-300 focus:border-amber-600 outline-none text-center bg-amber-50" placeholder="Cao">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button onclick="submitTender()" class="btn-check bg-red-600 hover:bg-red-700 text-white font-black py-4 px-12 rounded-full shadow-2xl transition-all duration-300 text-2xl border-4 border-red-300 transform hover:scale-105">
+                            <i class="fa-solid fa-stamp mr-2"></i> CHỐT HỒ SƠ ĐẤU THẦU
+                        </button>
+                        <div id="feedback-submit" class="mt-6 font-bold text-xl hidden p-4 rounded-xl border-2"></div>
+                    </div>
+
+                    <!-- KẾT QUẢ BẤT NGỜ CỦA HỆ THỐNG (BỊ ẨN, CHỈ HIỆN KHI BẤM CHỐT) -->
+                    <div id="cost-reveal" class="hidden mt-10 border-t-4 border-dashed border-red-300 pt-8 animate-[slideUpFade_0.5s_ease-out]">
+                        <h3 class="text-center font-black text-2xl text-rose-600 mb-6 uppercase"><i class="fa-solid fa-file-invoice-dollar"></i> Hệ thống vừa xuất hóa đơn tiền giấy!</h3>
+                        <div class="max-w-xl mx-auto bg-rose-50 border-4 border-rose-400 rounded-2xl p-6 text-center shadow-lg transform rotate-1">
+                            <p class="text-slate-700 font-bold mb-2">Đại diện nhóm hãy nhanh chóng ghi 3 Kích thước và con số này lên bảng đen:</p>
+                            <p class="text-xl font-black text-slate-800 mb-4">DIỆN TÍCH GIẤY CARTON CẦN DÙNG LÀ:</p>
+                            <div class="bg-white inline-block px-8 py-3 rounded-xl border-2 border-rose-300 shadow-inner">
+                                <span id="calculated-s" class="text-5xl font-black text-rose-600 font-mono tracking-wider"></span>
+                                <span class="text-xl font-bold text-rose-400 ml-2">cm²</span>
+                            </div>
+                            <p class="mt-4 text-sm font-bold text-rose-500 italic">* Hệ thống tự tính: S = (Dài + Rộng) × 2 × Cao + (Dài × Rộng)</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- BIÊN BẢN ĐẠI HỘI CỔ ĐÔNG (HIỆN CÙNG VỚI HÓA ĐƠN) -->
+                <div id="insight-box" class="mt-12 hidden">
+                    <div class="bg-gradient-to-br from-emerald-800 to-teal-900 rounded-3xl p-8 md:p-12 text-white shadow-2xl border-4 border-yellow-400 relative">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-emerald-900 px-8 py-2 rounded-full font-black text-2xl shadow-lg border-2 border-white whitespace-nowrap">
+                            <i class="fa-solid fa-award"></i> ĐẠI HỘI CỔ ĐÔNG QUYẾT ĐỊNH <i class="fa-solid fa-award"></i>
+                        </div>
+                        
+                        <div class="text-center mb-8 mt-4">
+                            <h3 class="text-2xl font-medium text-emerald-100 mb-2">Hãy nhìn lên bảng! Trong các thiết kế của các nhóm, bản thiết kế nào tốn <strong class="text-yellow-300 text-3xl mx-1">Ít Diện Tích Giấy Nhất</strong> (chi phí rẻ nhất)?</h3>
+                        </div>
+
+                        <!-- Ghi nhận nhà thầu vô địch -->
+                        <div class="bg-white/10 p-6 rounded-2xl border border-white/30 backdrop-blur-md text-left mb-6 max-w-3xl mx-auto space-y-4">
+                            <div class="flex items-center gap-4">
+                                <label class="font-bold text-xl text-yellow-300 w-48">🏆 Nhóm thắng thầu:</label>
+                                <input type="text" placeholder="Tên nhóm..." class="flex-1 bg-transparent border-b-2 border-emerald-300 focus:border-yellow-400 outline-none text-xl font-bold text-white px-2 py-1">
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <label class="font-bold text-xl text-yellow-300 w-48">📐 Kích thước vô địch:</label>
+                                <input type="text" placeholder="Dài x Rộng x Cao..." class="flex-1 bg-transparent border-b-2 border-emerald-300 focus:border-yellow-400 outline-none text-xl font-bold text-white px-2 py-1">
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <label class="font-bold text-xl text-yellow-300 w-48">✂️ Diện tích nhỏ nhất:</label>
+                                <input type="text" placeholder="... cm²" class="flex-1 bg-transparent border-b-2 border-emerald-300 focus:border-yellow-400 outline-none text-xl font-bold text-white px-2 py-1">
+                            </div>
+                        </div>
+
+                        <!-- Rút ra quy luật -->
+                        <div class="bg-emerald-900/50 p-6 md:p-8 rounded-2xl border border-emerald-400/50 text-center max-w-4xl mx-auto">
+                            <h4 class="font-black text-2xl mb-4 text-yellow-400 drop-shadow-md">
+                                <i class="fa-solid fa-lightbulb"></i> KẾT LUẬN TỪ ĐẠI HỘI CỔ ĐÔNG
+                            </h4>
+                            <p class="text-xl leading-relaxed font-medium">
+                                Từ thiết kế chiến thắng, ta thấy quy luật: Cùng một thể tích, hình dáng chiếc hộp phải <br>
+                                <select id="insight-select" class="bg-white text-emerald-900 font-black px-4 py-2 mt-4 mb-4 rounded-xl border-4 border-yellow-400 focus:outline-none cursor-pointer text-xl shadow-lg w-full max-w-lg mx-auto block" onchange="checkInsight()">
+                                    <option value="">-- Kỹ sư hãy chọn quy luật --</option>
+                                    <option value="dai">càng dẹt và dài lêu nghêu</option>
+                                    <option value="vuong">càng cân đối, vuông vức (tiến về hình lập phương)</option>
+                                </select>
+                                thì tổng diện tích bề mặt bao quanh mới đạt giá trị nhỏ nhất!
+                            </p>
+                        </div>
+                        
+                        <div id="insight-success" class="hidden mt-6 bg-emerald-500/20 border-2 border-emerald-400 p-4 rounded-xl text-center font-bold text-xl text-emerald-100">
+                            <i class="fa-solid fa-leaf text-yellow-400 mr-2"></i> ỨNG DỤNG THỰC TẾ: Toán học Tối ưu hóa giúp doanh nghiệp thiết kế bao bì thông minh, tiết kiệm chi phí nguyên vật liệu, từ đó hạn chế chặt cây rừng và GÓP PHẦN BẢO VỆ MÔI TRƯỜNG!
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Logic Script -->
+    <script>
+        function showFeedback(elementId, message, type) {
+            const fb = document.getElementById(elementId);
+            fb.classList.remove('hidden', 'bg-red-100', 'text-red-700', 'border-red-400', 'bg-emerald-100', 'text-emerald-700', 'border-emerald-400');
+            
+            if (type === 'success') {
+                fb.classList.add('bg-emerald-100', 'text-emerald-700', 'border-emerald-400');
+                fb.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${message}`;
+            } else {
+                fb.classList.add('bg-red-100', 'text-red-700', 'border-red-400');
+                fb.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${message}`;
+            }
+        }
+
+        // Bước 1: Trình Máy Tính Kiểm Duyệt (Chỉ check V = 900)
+        function checkLab() {
+            const rows = document.querySelectorAll('#rnd-table tr');
+            let validCount = 0;
+            let hasError = false;
+            let errMsg = "";
+
+            rows.forEach((row, index) => {
+                const d = row.querySelector('.val-d').value;
+                const r = row.querySelector('.val-r').value;
+                const c = row.querySelector('.val-c').value;
+
+                // Bỏ qua hàng nếu trống hoàn toàn
+                if (!d && !r && !c) {
+                    row.classList.remove('bg-red-50');
+                    return;
+                }
+
+                // Nếu có điền nhưng thiếu trường
+                if (!d || !r || !c) {
+                    hasError = true;
+                    errMsg = `Hàng #${index + 1}: Vui lòng nhập đầy đủ Dài, Rộng, Cao.`;
+                    row.classList.add('bg-red-50');
+                    return;
+                }
+
+                const correctV = parseFloat(d) * parseFloat(r) * parseFloat(c);
+                
+                if (correctV !== 900) {
+                    hasError = true;
+                    errMsg = `Hàng #${index + 1}: Dài × Rộng × Cao đang bằng ${correctV}, không đúng yêu cầu 900 của Giám đốc!`;
+                    row.classList.add('bg-red-50');
+                } else {
+                    row.classList.remove('bg-red-50');
+                    row.classList.add('bg-emerald-50');
+                    validCount++;
+                }
+            });
+
+            if (hasError) {
+                showFeedback('feedback-lab', errMsg, "error");
+            } else if (validCount === 0) {
+                showFeedback('feedback-lab', "Phòng Lab trống trơn! Nhóm phải động não tính nháp ít nhất 1 phương án chứ!", "error");
+            } else {
+                showFeedback('feedback-lab', `Tuyệt vời! Hệ thống đã duyệt ${validCount} phương án đạt chuẩn Thể tích 900. Nhóm hãy thảo luận chọn ra 1 cái nộp ở Bước 3.`, "success");
+                
+                // Mở khóa Bước 3
+                const step3 = document.getElementById('section-submit');
+                step3.classList.remove('opacity-50', 'pointer-events-none');
+                setTimeout(() => {
+                    step3.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 500);
+            }
+        }
+
+        // Bước 3: Chốt Hồ Sơ Đấu Thầu (Hệ thống tính Diện tích giấy và hiển thị)
+        function submitTender() {
+            const fd = parseFloat(document.getElementById('final-d').value);
+            const fr = parseFloat(document.getElementById('final-r').value);
+            const fc = parseFloat(document.getElementById('final-c').value);
+
+            if (!fd || !fr || !fc) {
+                showFeedback('feedback-submit', "Em cần nhập đủ bộ 3 kích thước để chốt hồ sơ!", "error");
+                return;
+            }
+
+            if (fd * fr * fc !== 900) {
+                showFeedback('feedback-submit', "Bản thiết kế này có Thể tích không bằng 900. Hồ sơ bị loại!", "error");
+                return;
+            }
+
+            // Tính S giấy (Không nắp)
+            const calculatedS = (fd + fr) * 2 * fc + (fd * fr);
+            document.getElementById('calculated-s').innerText = calculatedS;
+
+            // Thành công -> Báo thành công, khóa input
+            showFeedback('feedback-submit', "HỒ SƠ ĐÃ ĐƯỢC CHỐT! Hệ thống đang xuất hóa đơn chi phí...", "success");
+            
+            document.querySelectorAll('#section-submit input').forEach(inp => {
+                inp.disabled = true;
+                inp.classList.add('opacity-70', 'cursor-not-allowed');
+            });
+
+            // Hiện hóa đơn tiền giấy (S) và Biên bản Đại hội
+            const costReveal = document.getElementById('cost-reveal');
+            const insightBox = document.getElementById('insight-box');
+            
+            costReveal.classList.remove('hidden');
+            
+            // Bắn pháo giấy
+            confetti({
+                particleCount: 150,
+                spread: 120,
+                origin: { y: 0.6 },
+                colors: ['#e11d48', '#fca5a5', '#475569']
+            });
+
+            setTimeout(() => {
+                insightBox.classList.remove('hidden');
+                insightBox.classList.add('reveal-insight');
+                insightBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 1500);
+        }
+
+        // Biên Bản: Check Chân lý thiết kế
+        function checkInsight() {
+            const select = document.getElementById('insight-select');
+            if (select.value === 'vuong') {
+                select.disabled = true;
+                select.classList.remove('border-yellow-400');
+                select.classList.add('border-emerald-500', 'bg-white', 'text-emerald-700');
+                
+                const msg = document.getElementById('insight-success');
+                msg.classList.remove('hidden');
+                msg.classList.add('reveal-insight');
+
+                // Pháo giấy xanh lá bảo vệ môi trường
+                confetti({
+                    particleCount: 200,
+                    spread: 100,
+                    origin: { y: 0.7 },
+                    colors: ['#10b981', '#fbbf24', '#ffffff']
+                });
+            } else if (select.value === 'dai') {
+                alert("Ồ không! Hãy nhìn những chiếc hộp cao lêu nghêu của các nhóm thua cuộc xem, diện tích bề mặt của chúng rất lớn và rất tốn chi phí đó!");
+                select.value = "";
+            }
+        }
+    </script>
+</body>
+</html>
